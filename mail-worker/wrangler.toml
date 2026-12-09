@@ -44,7 +44,6 @@ new_sqlite_classes = ["MailHub"]
 
 [vars]
 domain = ["fredom2778.eu.cc", "linchuanbuild.cv"]
-admin = "root@fredom2778.eu.cc"
 
 [build]
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
