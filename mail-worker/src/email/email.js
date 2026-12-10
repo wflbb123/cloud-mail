@@ -72,6 +72,12 @@ export async function email(message, env, ctx) {
 			}
 		}
 
+		if (!account) {
+			const domain = emailUtils.getDomain(message.to);
+			const row = await env.db.prepare("SELECT account_id AS accountId, user_id AS userId, email, is_del AS isDel FROM account WHERE all_receive = 1 AND is_del = 0 AND email LIKE ?1 LIMIT 1").bind(`%@${domain}`).first();
+			if (row) account = row;
+		}
+
 		if (!account && noRecipient === settingConst.noRecipient.CLOSE) {
 			message.setReject('Recipient not found');
 			return;
